@@ -1,0 +1,666 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Auto Garage - Professional Automotive Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    'inter': ['Inter', 'sans-serif'],
+                    'roboto': ['Roboto', 'sans-serif'],
+                },
+                colors: {
+                    'automotive': {
+                        'black': '#0A0A0A',
+                        'charcoal': '#1A1A1A',
+                        'silver': '#C4C4C4',
+                        'chrome': '#E5E5E5',
+                        'orange': '#FF6B35',
+                        'red': '#DC2626',
+                        'dark': '#111111',
+                        'darker': '#1F1F1F'
+                    }
+                },
+                animation: {
+                    'float': 'float 6s ease-in-out infinite',
+                    'rotate-slow': 'rotate 20s linear infinite',
+                    'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
+                }
+            }
+        }
+    };
+    </script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 20px rgba(255, 107, 53, 0.3); }
+            100% { box-shadow: 0 0 40px rgba(255, 107, 53, 0.6); }
+        }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .automotive-gradient {
+            background: linear-gradient(135deg, #FF6B35 0%, #DC2626 100%);
+        }
+        #hero-3d-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body class="bg-automotive-black text-white font-roboto">
+    <!-- Navigation -->
+    <!-- @COMPONENT: Navigation [sticky header with smooth scroll links] -->
+    <nav class="fixed top-0 w-full z-50 bg-automotive-charcoal/90 backdrop-blur-lg border-b border-automotive-silver/20">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-inter font-bold text-automotive-orange">
+                    <i class="fas fa-car-side mr-2"></i>
+                    <span data-mock="true">Elite Auto</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-automotive-orange transition-colors duration-300">Home</a>
+                    <a href="#services" class="hover:text-automotive-orange transition-colors duration-300">Services</a>
+                    <a href="#portfolio" class="hover:text-automotive-orange transition-colors duration-300">Portfolio</a>
+                    <a href="#about" class="hover:text-automotive-orange transition-colors duration-300">About</a>
+                    <a href="#contact" class="hover:text-automotive-orange transition-colors duration-300">Contact</a>
+                </div>
+                <button class="md:hidden text-white" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- Hero Section with 3D Animation -->
+    <!-- @COMPONENT: Hero3DSection [animated 3D background with hero content] -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <canvas id="hero-3d-canvas" class="absolute inset-0"></canvas>
+        
+        <div class="hero-content text-center px-6 max-w-4xl mx-auto">
+            <div class="animate-float mb-8">
+                <i class="fas fa-tools text-6xl text-automotive-orange mb-4"></i>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-inter font-black mb-6 leading-tight">
+                <span class="text-white" data-mock="true">Premium Auto</span><br>
+                <span class="automotive-gradient bg-clip-text text-transparent" data-mock="true">Garage Services</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-automotive-silver mb-8 font-light" data-mock="true">
+                Where precision meets performance. Experience automotive excellence like never before.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="automotive-gradient px-8 py-4 rounded-lg font-semibold text-white hover:scale-105 transition-all duration-300 animate-pulse-glow">
+                    <i class="fas fa-calendar-check mr-2"></i>
+                    Book Service
+                </button>
+                <button class="glass-morphism px-8 py-4 rounded-lg font-semibold text-white hover:bg-white/10 transition-all duration-300">
+                    <i class="fas fa-play mr-2"></i>
+                    View Gallery
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating 3D Shapes -->
+        <div class="absolute top-20 left-10 animate-float" style="animation-delay: -2s;">
+            <div class="w-16 h-16 automotive-gradient rounded-lg opacity-20 animate-rotate-slow"></div>
+        </div>
+        <div class="absolute bottom-20 right-10 animate-float" style="animation-delay: -4s;">
+            <div class="w-12 h-12 bg-automotive-silver rounded-full opacity-30 animate-rotate-slow"></div>
+        </div>
+        <div class="absolute top-1/2 left-20 animate-float" style="animation-delay: -1s;">
+            <div class="w-8 h-8 bg-automotive-red transform rotate-45 opacity-25"></div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero3DSection -->
+
+    <!-- Services Section -->
+    <!-- @COMPONENT: ServicesSection [animated service cards with 3D icons] -->
+    <section id="services" class="py-20 bg-automotive-darker">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-inter font-bold mb-4">
+                    <span class="text-white" data-mock="true">Our</span> 
+                    <span class="automotive-gradient bg-clip-text text-transparent" data-mock="true">Services</span>
+                </h2>
+                <p class="text-automotive-silver text-lg max-w-2xl mx-auto" data-mock="true">
+                    Comprehensive automotive solutions delivered with precision, expertise, and cutting-edge technology.
+                </p>
+            </div>
+
+            <!-- @MAP: services.map(service => ( -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-morphism rounded-xl p-8 hover:bg-white/10 transition-all duration-300 group">
+                    <div class="text-center">
+                        <div class="inline-block p-4 automotive-gradient rounded-full mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-wrench text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-inter font-bold mb-4 text-white" data-mock="true">Engine Repair</h3>
+                        <p class="text-automotive-silver" data-mock="true">
+                            Expert engine diagnostics and repair services using state-of-the-art equipment and genuine parts.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-morphism rounded-xl p-8 hover:bg-white/10 transition-all duration-300 group">
+                    <div class="text-center">
+                        <div class="inline-block p-4 automotive-gradient rounded-full mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-car text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-inter font-bold mb-4 text-white" data-mock="true">Body Work</h3>
+                        <p class="text-automotive-silver" data-mock="true">
+                            Professional collision repair, painting, and restoration services to bring your vehicle back to perfection.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-morphism rounded-xl p-8 hover:bg-white/10 transition-all duration-300 group">
+                    <div class="text-center">
+                        <div class="inline-block p-4 automotive-gradient rounded-full mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-oil-can text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-inter font-bold mb-4 text-white" data-mock="true">Maintenance</h3>
+                        <p class="text-automotive-silver" data-mock="true">
+                            Regular maintenance services including oil changes, brake service, and comprehensive inspections.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-morphism rounded-xl p-8 hover:bg-white/10 transition-all duration-300 group">
+                    <div class="text-center">
+                        <div class="inline-block p-4 automotive-gradient rounded-full mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-cog text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-inter font-bold mb-4 text-white" data-mock="true">Transmission</h3>
+                        <p class="text-automotive-silver" data-mock="true">
+                            Specialized transmission repair and rebuilding services for all makes and models.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-morphism rounded-xl p-8 hover:bg-white/10 transition-all duration-300 group">
+                    <div class="text-center">
+                        <div class="inline-block p-4 automotive-gradient rounded-full mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-battery-three-quarters text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-inter font-bold mb-4 text-white" data-mock="true">Electrical</h3>
+                        <p class="text-automotive-silver" data-mock="true">
+                            Advanced electrical system diagnostics and repair for modern vehicle electronics.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-morphism rounded-xl p-8 hover:bg-white/10 transition-all duration-300 group">
+                    <div class="text-center">
+                        <div class="inline-block p-4 automotive-gradient rounded-full mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-shield-alt text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-inter font-bold mb-4 text-white" data-mock="true">Inspection</h3>
+                        <p class="text-automotive-silver" data-mock="true">
+                            Comprehensive vehicle inspections and safety certifications to keep you road-ready.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ServicesSection -->
+
+    <!-- Portfolio Gallery -->
+    <!-- @COMPONENT: PortfolioGallery [interactive gallery with hover effects] -->
+    <section id="portfolio" class="py-20 bg-automotive-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-inter font-bold mb-4">
+                    <span class="text-white" data-mock="true">Our</span> 
+                    <span class="automotive-gradient bg-clip-text text-transparent" data-mock="true">Portfolio</span>
+                </h2>
+                <p class="text-automotive-silver text-lg max-w-2xl mx-auto" data-mock="true">
+                    Witness the transformation. See how we've restored, repaired, and enhanced vehicles to perfection.
+                </p>
+            </div>
+
+            <!-- @MAP: portfolioItems.map(item => ( -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Professional automotive workshop with technicians working on luxury cars -->
+                <div class="group relative overflow-hidden rounded-xl hover:scale-105 transition-transform duration-300">
+                    <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                         alt="Luxury car engine repair" 
+                         class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-automotive-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="font-bold text-lg" data-mock="true">Engine Rebuild</h3>
+                            <p class="text-sm text-automotive-silver" data-mock="true">Mercedes-Benz AMG</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Classic car restoration project in modern automotive garage -->
+                <div class="group relative overflow-hidden rounded-xl hover:scale-105 transition-transform duration-300">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                         alt="Classic car restoration" 
+                         class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-automotive-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="font-bold text-lg" data-mock="true">Classic Restoration</h3>
+                            <p class="text-sm text-automotive-silver" data-mock="true">1967 Mustang</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modern automotive paint booth with car being painted -->
+                <div class="group relative overflow-hidden rounded-xl hover:scale-105 transition-transform duration-300">
+                    <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                         alt="Professional car painting service" 
+                         class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-automotive-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="font-bold text-lg" data-mock="true">Paint & Body</h3>
+                            <p class="text-sm text-automotive-silver" data-mock="true">Tesla Model S</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- High-performance sports car on hydraulic lift being serviced -->
+                <div class="group relative overflow-hidden rounded-xl hover:scale-105 transition-transform duration-300">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                         alt="Sports car maintenance service" 
+                         class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-automotive-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="font-bold text-lg" data-mock="true">Performance Tuning</h3>
+                            <p class="text-sm text-automotive-silver" data-mock="true">Porsche 911</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional automotive diagnostic equipment and tools -->
+                <div class="group relative overflow-hidden rounded-xl hover:scale-105 transition-transform duration-300">
+                    <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                         alt="Advanced automotive diagnostics" 
+                         class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-automotive-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="font-bold text-lg" data-mock="true">Diagnostics</h3>
+                            <p class="text-sm text-automotive-silver" data-mock="true">BMW X5</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom automotive interior restoration work -->
+                <div class="group relative overflow-hidden rounded-xl hover:scale-105 transition-transform duration-300">
+                    <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                         alt="Luxury car interior restoration" 
+                         class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-automotive-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="font-bold text-lg" data-mock="true">Interior Restoration</h3>
+                            <p class="text-sm text-automotive-silver" data-mock="true">Audi A8</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+
+            <div class="text-center mt-12">
+                <button class="automotive-gradient px-8 py-4 rounded-lg font-semibold text-white hover:scale-105 transition-all duration-300">
+                    <i class="fas fa-images mr-2"></i>
+                    View Full Gallery
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: PortfolioGallery -->
+
+    <!-- About Section with 3D Elements -->
+    <!-- @COMPONENT: AboutSection [rotating 3D elements with company info] -->
+    <section id="about" class="py-20 bg-automotive-darker relative">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-inter font-bold mb-6">
+                        <span class="text-white" data-mock="true">About</span> 
+                        <span class="automotive-gradient bg-clip-text text-transparent" data-mock="true">Elite Auto</span>
+                    </h2>
+                    <p class="text-automotive-silver text-lg mb-6" data-mock="true">
+                        With over 25 years of automotive excellence, Elite Auto Garage has been the trusted choice for discerning vehicle owners. Our state-of-the-art facility combines traditional craftsmanship with cutting-edge technology.
+                    </p>
+                    <p class="text-automotive-silver text-lg mb-8" data-mock="true">
+                        From routine maintenance to complete restorations, our certified technicians deliver precision and quality in every service. We specialize in luxury and performance vehicles, ensuring your investment receives the care it deserves.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-inter font-bold text-automotive-orange mb-2" data-mock="true">25+</div>
+                            <div class="text-automotive-silver" data-mock="true">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-inter font-bold text-automotive-orange mb-2" data-mock="true">5000+</div>
+                            <div class="text-automotive-silver" data-mock="true">Cars Serviced</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-inter font-bold text-automotive-orange mb-2" data-mock="true">15</div>
+                            <div class="text-automotive-silver" data-mock="true">Expert Technicians</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-inter font-bold text-automotive-orange mb-2" data-mock="true">98%</div>
+                            <div class="text-automotive-silver" data-mock="true">Customer Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div id="about-3d-container" class="w-full h-96 rounded-xl glass-morphism flex items-center justify-center">
+                        <!-- Professional automotive garage interior with modern equipment -->
+                        <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                             alt="Modern automotive garage facility" 
+                             class="w-full h-full object-cover rounded-xl">
+                    </div>
+                    
+                    <!-- Rotating 3D Elements -->
+                    <div class="absolute -top-10 -right-10 animate-rotate-slow">
+                        <div class="w-20 h-20 automotive-gradient rounded-lg opacity-30"></div>
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 animate-float">
+                        <div class="w-16 h-16 bg-automotive-silver rounded-full opacity-40"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AboutSection -->
+
+    <!-- Contact Section -->
+    <!-- @COMPONENT: ContactSection [contact form with interactive elements] -->
+    <section id="contact" class="py-20 bg-automotive-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-inter font-bold mb-4">
+                    <span class="text-white" data-mock="true">Get In</span> 
+                    <span class="automotive-gradient bg-clip-text text-transparent" data-mock="true">Touch</span>
+                </h2>
+                <p class="text-automotive-silver text-lg max-w-2xl mx-auto" data-mock="true">
+                    Ready to experience automotive excellence? Contact us today to schedule your service or get a quote.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 automotive-gradient rounded-full flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-white mb-1" data-mock="true">Address</h3>
+                            <p class="text-automotive-silver" data-mock="true">123 Auto Street, Garage City, AC 12345</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 automotive-gradient rounded-full flex items-center justify-center">
+                            <i class="fas fa-phone text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-white mb-1" data-mock="true">Phone</h3>
+                            <p class="text-automotive-silver" data-mock="true">(555) 123-4567</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 automotive-gradient rounded-full flex items-center justify-center">
+                            <i class="fas fa-envelope text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-white mb-1" data-mock="true">Email</h3>
+                            <p class="text-automotive-silver" data-mock="true">info@eliteautogarage.com</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 automotive-gradient rounded-full flex items-center justify-center">
+                            <i class="fas fa-clock text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-white mb-1" data-mock="true">Hours</h3>
+                            <p class="text-automotive-silver" data-mock="true">Mon-Fri: 8AM-6PM, Sat: 9AM-4PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-morphism rounded-xl p-8">
+                    <form class="space-y-6">
+                        <!-- @FUNCTIONALITY: This form should implement client-side validation and API submission -->
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-automotive-silver mb-2" data-mock="true">Name</label>
+                                <input type="text" class="w-full bg-automotive-charcoal/50 border border-automotive-silver/30 rounded-lg px-4 py-3 text-white focus:border-automotive-orange transition-colors duration-300" data-mock="true" placeholder="Your Name">
+                            </div>
+                            <div>
+                                <label class="block text-automotive-silver mb-2" data-mock="true">Email</label>
+                                <input type="email" class="w-full bg-automotive-charcoal/50 border border-automotive-silver/30 rounded-lg px-4 py-3 text-white focus:border-automotive-orange transition-colors duration-300" data-mock="true" placeholder="your@email.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-automotive-silver mb-2" data-mock="true">Subject</label>
+                            <input type="text" class="w-full bg-automotive-charcoal/50 border border-automotive-silver/30 rounded-lg px-4 py-3 text-white focus:border-automotive-orange transition-colors duration-300" data-mock="true" placeholder="Service Inquiry">
+                        </div>
+                        <div>
+                            <label class="block text-automotive-silver mb-2" data-mock="true">Message</label>
+                            <textarea rows="5" class="w-full bg-automotive-charcoal/50 border border-automotive-silver/30 rounded-lg px-4 py-3 text-white focus:border-automotive-orange transition-colors duration-300" data-mock="true" placeholder="Tell us about your vehicle and service needs..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full automotive-gradient py-4 rounded-lg font-semibold text-white hover:scale-105 transition-all duration-300">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ContactSection -->
+
+    <!-- Footer -->
+    <!-- @COMPONENT: Footer [social links and company info] -->
+    <footer class="bg-automotive-charcoal py-12 border-t border-automotive-silver/20">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="text-2xl font-inter font-bold text-automotive-orange mb-4">
+                        <i class="fas fa-car-side mr-2"></i>
+                        <span data-mock="true">Elite Auto</span>
+                    </div>
+                    <p class="text-automotive-silver" data-mock="true">
+                        Where precision meets performance. Your trusted automotive partner for over 25 years.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-white mb-4" data-mock="true">Quick Links</h3>
+                    <ul class="space-y-2 text-automotive-silver">
+                        <li><a href="#home" class="hover:text-automotive-orange transition-colors duration-300">Home</a></li>
+                        <li><a href="#services" class="hover:text-automotive-orange transition-colors duration-300">Services</a></li>
+                        <li><a href="#portfolio" class="hover:text-automotive-orange transition-colors duration-300">Portfolio</a></li>
+                        <li><a href="#about" class="hover:text-automotive-orange transition-colors duration-300">About</a></li>
+                        <li><a href="#contact" class="hover:text-automotive-orange transition-colors duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-white mb-4" data-mock="true">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-automotive-silver/20 rounded-full flex items-center justify-center hover:bg-automotive-orange transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-automotive-silver/20 rounded-full flex items-center justify-center hover:bg-automotive-orange transition-colors duration-300">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-automotive-silver/20 rounded-full flex items-center justify-center hover:bg-automotive-orange transition-colors duration-300">
+                            <i class="fab fa-youtube text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-automotive-silver/20 rounded-full flex items-center justify-center hover:bg-automotive-orange transition-colors duration-300">
+                            <i class="fab fa-google text-white"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-automotive-silver/20 pt-8 text-center text-automotive-silver">
+                <p data-mock="true">&copy; 2024 Elite Auto Garage. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement business logic, API calls, or state management
+        (function() {
+            // 3D Hero Animation Setup
+            let heroScene, heroCamera, heroRenderer, heroSphere, heroTorus;
+            
+            function initHero3D() {
+                const canvas = document.getElementById('hero-3d-canvas');
+                const container = canvas.parentElement;
+                
+                heroScene = new THREE.Scene();
+                heroCamera = new THREE.PerspectiveCamera(75, container.offsetWidth / container.offsetHeight, 0.1, 1000);
+                heroRenderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+                heroRenderer.setSize(container.offsetWidth, container.offsetHeight);
+                heroRenderer.setClearColor(0x000000, 0);
+                
+                // Create glowing sphere
+                const sphereGeometry = new THREE.SphereGeometry(1, 32, 32);
+                const sphereMaterial = new THREE.MeshBasicMaterial({ 
+                    color: 0xFF6B35, 
+                    transparent: true, 
+                    opacity: 0.3,
+                    wireframe: true 
+                });
+                heroSphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+                heroSphere.position.set(-3, 2, -5);
+                heroScene.add(heroSphere);
+                
+                // Create rotating torus
+                const torusGeometry = new THREE.TorusGeometry(0.8, 0.3, 16, 100);
+                const torusMaterial = new THREE.MeshBasicMaterial({ 
+                    color: 0xC4C4C4, 
+                    transparent: true, 
+                    opacity: 0.2,
+                    wireframe: true 
+                });
+                heroTorus = new THREE.Mesh(torusGeometry, torusMaterial);
+                heroTorus.position.set(3, -1, -8);
+                heroScene.add(heroTorus);
+                
+                heroCamera.position.z = 5;
+                
+                animateHero3D();
+            }
+            
+            function animateHero3D() {
+                requestAnimationFrame(animateHero3D);
+                
+                if (heroSphere) {
+                    heroSphere.rotation.x += 0.005;
+                    heroSphere.rotation.y += 0.01;
+                }
+                
+                if (heroTorus) {
+                    heroTorus.rotation.x += 0.01;
+                    heroTorus.rotation.y += 0.005;
+                }
+                
+                if (heroRenderer) {
+                    heroRenderer.render(heroScene, heroCamera);
+                }
+            }
+            
+            // Smooth scrolling for navigation
+            function initSmoothScroll() {
+                const links = document.querySelectorAll('nav a[href^="#"]');
+                links.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        const targetSection = document.querySelector(targetId);
+                        if (targetSection) {
+                            targetSection.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    });
+                });
+            }
+            
+            // Mobile menu toggle
+            function initMobileMenu() {
+                const menuBtn = document.getElementById('mobile-menu-btn');
+                if (menuBtn) {
+                    menuBtn.addEventListener('click', function() {
+                        // TODO: Implement mobile menu toggle functionality
+                        console.log('Mobile menu clicked');
+                    });
+                }
+            }
+            
+            // Intersection Observer for animations
+            function initScrollAnimations() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -100px 0px'
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }
+                    });
+                }, observerOptions);
+                
+                // Observe sections for scroll animations
+                const sections = document.querySelectorAll('section');
+                sections.forEach(section => {
+                    section.style.opacity = '0';
+                    section.style.transform = 'translateY(30px)';
+                    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    observer.observe(section);
+                });
+            }
+            
+            // Window resize handler
+            function handleResize() {
+                if (heroRenderer && heroCamera) {
+                    const container = document.getElementById('hero-3d-canvas').parentElement;
+                    heroCamera.aspect = container.offsetWidth / container.offsetHeight;
+                    heroCamera.updateProjectionMatrix();
+                    heroRenderer.setSize(container.offsetWidth, container.offsetHeight);
+                }
+            }
+            
+            // Initialize all functionality
+            document.addEventListener('DOMContentLoaded', function() {
+                initHero3D();
+                initSmoothScroll();
+                initMobileMenu();
+                initScrollAnimations();
+                
+                window.addEventListener('resize', handleResize);
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Automotive Color Palette */
+    --automotive-blue-50: 215 100% 97%;
+    --automotive-blue-100: 215 96% 91%;
+    --automotive-blue-200: 215 93% 82%;
+    --automotive-blue-300: 215 90% 72%;
+    --automotive-blue-400: 215 87% 62%;
+    --automotive-blue-500: 215 84% 52%;
+    --automotive-blue-600: 215 81% 42%;
+    --automotive-blue-700: 215 78% 32%;
+    --automotive-blue-800: 215 75% 22%;
+    --automotive-blue-900: 215 72% 12%;
+    
+    --automotive-red-400: 0 84% 60%;
+    --automotive-red-500: 0 84% 50%;
+    --automotive-red-600: 0 84% 40%;
+    
+    --automotive-orange-400: 25 95% 53%;
+    --automotive-orange-500: 25 95% 43%;
+    --automotive-orange-600: 25 95% 33%;
+    
+    --automotive-gray-50: 210 20% 98%;
+    --automotive-gray-100: 210 20% 95%;
+    --automotive-gray-200: 210 16% 88%;
+    --automotive-gray-300: 210 14% 83%;
+    --automotive-gray-400: 210 14% 70%;
+    --automotive-gray-500: 210 11% 71%;
+    --automotive-gray-600: 210 7% 56%;
+    --automotive-gray-700: 210 9% 31%;
+    --automotive-gray-800: 210 10% 23%;
+    --automotive-gray-900: 210 11% 15%;
+  }
+}
+
+/* Font Family Classes */
+.font-display {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.font-body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Glass Effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes bounce-gentle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes rotate-slow {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 8s ease-in-out infinite;
+}
+
+.animate-bounce-gentle {
+  animation: bounce-gentle 2s ease-in-out infinite;
+}
+
+/* 3D Car Styles */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.interactive-car.rotating {
+  animation: rotate-slow 4s linear infinite;
+}
+
+.interactive-car {
+  transition: transform 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+/* Custom Gradient Backgrounds */
+.bg-automotive-gradient {
+  background: linear-gradient(135deg, var(--automotive-blue-600) 0%, var(--automotive-blue-800) 100%);
+}
+
+.bg-automotive-gradient-light {
+  background: linear-gradient(135deg, var(--automotive-blue-50) 0%, var(--automotive-blue-100) 100%);
+}
+
+/* Hero Section Specific Styles */
+.hero-gradient {
+  background: linear-gradient(135deg, 
+    var(--automotive-blue-900) 0%, 
+    var(--automotive-blue-700) 50%, 
+    var(--automotive-blue-600) 100%);
+}
+
+/* Button Hover Effects */
+.btn-automotive {
+  @apply bg-automotive-blue-600 text-white px-6 py-3 rounded-lg hover:bg-automotive-blue-700 transition-all transform hover:scale-105 font-semibold shadow-lg;
+}
+
+/* Service Card Styles */
+.service-card {
+  @apply bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-2 border border-gray-100;
+}
+
+/* Responsive Text Sizing */
+.text-responsive-xl {
+  @apply text-2xl md:text-3xl lg:text-4xl xl:text-5xl;
+}
+
+.text-responsive-lg {
+  @apply text-lg md:text-xl lg:text-2xl;
+}
+
+/* Dark mode support for automotive colors */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --automotive-gray-50: hsl(210, 11%, 15%);
+    --automotive-gray-100: hsl(210, 10%, 23%);
+    --automotive-gray-200: hsl(210, 9%, 31%);
+  }
+}
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(210 25% 7.8431%);
+  --card: hsl(180 6.6667% 97.0588%);
+  --card-foreground: hsl(210 25% 7.8431%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(210 25% 7.8431%);
+  --primary: hsl(203.8863 88.2845% 53.1373%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(210 25% 7.8431%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(240 1.9608% 90%);
+  --muted-foreground: hsl(210 25% 7.8431%);
+  --accent: hsl(211.5789 51.3514% 92.7451%);
+  --accent-foreground: hsl(203.8863 88.2845% 53.1373%);
+  --destructive: hsl(356.3033 90.5579% 54.3137%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(201.4286 30.4348% 90.9804%);
+  --input: hsl(200 23.0769% 97.4510%);
+  --ring: hsl(202.8169 89.1213% 53.1373%);
+  --chart-1: hsl(203.8863 88.2845% 53.1373%);
+  --chart-2: hsl(159.7826 100% 36.0784%);
+  --chart-3: hsl(42.0290 92.8251% 56.2745%);
+  --chart-4: hsl(147.1429 78.5047% 41.9608%);
+  --chart-5: hsl(341.4894 75.2000% 50.9804%);
+  --sidebar: hsl(180 6.6667% 97.0588%);
+  --sidebar-foreground: hsl(210 25% 7.8431%);
+  --sidebar-primary: hsl(203.8863 88.2845% 53.1373%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(211.5789 51.3514% 92.7451%);
+  --sidebar-accent-foreground: hsl(203.8863 88.2845% 53.1373%);
+  --sidebar-border: hsl(205.0000 25.0000% 90.5882%);
+  --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+  --font-sans: Inter, sans-serif;
+  --font-display: Outfit, sans-serif;
+  --font-mono: Menlo, monospace;
+  --radius: 1.3rem;
+  
+  /* Automotive Colors */
+  --automotive-blue-50: hsl(214 100% 97%);
+  --automotive-blue-100: hsl(214 95% 93%);
+  --automotive-blue-200: hsl(213 97% 87%);
+  --automotive-blue-300: hsl(212 96% 78%);
+  --automotive-blue-400: hsl(213 94% 68%);
+  --automotive-blue-500: hsl(217 91% 60%);
+  --automotive-blue-600: hsl(221 83% 53%);
+  --automotive-blue-700: hsl(224 76% 48%);
+  --automotive-blue-800: hsl(226 71% 40%);
+  --automotive-blue-900: hsl(224 64% 33%);
+  
+  --automotive-orange-50: hsl(33 100% 96%);
+  --automotive-orange-100: hsl(34 100% 92%);
+  --automotive-orange-200: hsl(32 98% 83%);
+  --automotive-orange-300: hsl(31 97% 72%);
+  --automotive-orange-400: hsl(27 96% 61%);
+  --automotive-orange-500: hsl(25 95% 53%);
+  --automotive-orange-600: hsl(21 90% 48%);
+  --automotive-orange-700: hsl(17 88% 40%);
+  --automotive-orange-800: hsl(15 79% 34%);
+  --automotive-orange-900: hsl(15 75% 28%);
+}
+
+.dark {
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(200 6.6667% 91.1765%);
+  --card: hsl(228 9.8039% 10%);
+  --card-foreground: hsl(0 0% 85.0980%);
+  --popover: hsl(0 0% 0%);
+  --popover-foreground: hsl(200 6.6667% 91.1765%);
+  --primary: hsl(203.7736 87.6033% 52.5490%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(195.0000 15.3846% 94.9020%);
+  --secondary-foreground: hsl(210 25% 7.8431%);
+  --muted: hsl(0 0% 9.4118%);
+  --muted-foreground: hsl(210 3.3898% 46.2745%);
+  --accent: hsl(205.7143 70% 7.8431%);
+  --accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+  --destructive: hsl(356.3033 90.5579% 54.3137%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(210 5.2632% 14.9020%);
+  --input: hsl(207.6923 27.6596% 18.4314%);
+  --ring: hsl(202.8169 89.1213% 53.1373%);
+  --chart-1: hsl(203.8863 88.2845% 53.1373%);
+  --chart-2: hsl(159.7826 100% 36.0784%);
+  --chart-3: hsl(42.0290 92.8251% 56.2745%);
+  --chart-4: hsl(147.1429 78.5047% 41.9608%);
+  --chart-5: hsl(341.4894 75.2000% 50.9804%);
+  --sidebar: hsl(228 9.8039% 10%);
+  --sidebar-foreground: hsl(0 0% 85.0980%);
+  --sidebar-primary: hsl(202.8169 89.1213% 53.1373%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(205.7143 70% 7.8431%);
+  --sidebar-accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+  --sidebar-border: hsl(205.7143 15.7895% 26.0784%);
+  --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+  --font-sans: Inter, sans-serif;
+  --font-display: Outfit, sans-serif;
+  --font-mono: Menlo, monospace;
+  --radius: 1.3rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotateX(0deg); }
+  50% { transform: translateY(-20px) rotateX(5deg); }
+}
+
+@keyframes rotate3d {
+  0% { transform: rotateY(0deg) rotateX(10deg); }
+  100% { transform: rotateY(360deg) rotateX(10deg); }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+  100% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.6); }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-rotate-3d {
+  animation: rotate3d 20s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite alternate;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.8s ease-out;
+}
+
+.animate-bounce-gentle {
+  animation: bounceGentle 2s ease-in-out infinite;
+}
+
+.car-3d {
+  transform: rotateX(15deg) rotateY(-15deg);
+  transition: transform 0.3s ease;
+}
+
+.car-3d:hover {
+  transform: rotateX(10deg) rotateY(15deg) scale(1.05);
+}
+
+.geometric-shape {
+  background: linear-gradient(45deg, var(--automotive-blue-600), var(--automotive-blue-500));
+  transform-style: preserve-3d;
+}
+
+.service-card {
+  transition: all 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.service-card:hover {
+  transform: translateY(-10px) rotateX(5deg);
+}
+
+.interactive-car {
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.rotating {
+  animation: rotate3d 8s ease-in-out infinite;
+}
+
+.stats-counter {
+  font-variant-numeric: tabular-nums;
+}

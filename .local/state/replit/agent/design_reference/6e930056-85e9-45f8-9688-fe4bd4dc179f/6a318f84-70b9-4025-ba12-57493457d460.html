@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heights Auto Clinic - Professional Auto Repair | Dearborn Heights, MI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'orbitron': ['Orbitron', 'monospace']
+                    },
+                    colors: {
+                        'automotive-blue': '#1e3a8a',
+                        'garage-red': '#dc2626',
+                        'metallic-silver': '#64748b',
+                        'carbon-black': '#111827',
+                        'electric-orange': '#f97316',
+                        'chrome-white': '#f8fafc'
+                    },
+                    animation: {
+                        'rotate-slow': 'rotate 20s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slide-up 0.8s ease-out',
+                        'bounce-slow': 'bounce-slow 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        'pulse-glow': {
+                            '0%': { boxShadow: '0 0 5px rgba(249, 115, 22, 0.5)' },
+                            '100%': { boxShadow: '0 0 20px rgba(249, 115, 22, 0.8), 0 0 30px rgba(249, 115, 22, 0.4)' }
+                        },
+                        'slide-up': {
+                            '0%': { transform: 'translateY(100px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        'bounce-slow': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .car-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+        .car-3d:hover {
+            transform: rotateY(15deg) rotateX(5deg);
+        }
+        .service-card-3d {
+            transform-style: preserve-3d;
+            transition: all 0.4s ease;
+        }
+        .service-card-3d:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .interactive-shape {
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .interactive-shape:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .tech-grid {
+            background-image: 
+                linear-gradient(rgba(30, 58, 138, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 58, 138, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="font-inter bg-chrome-white text-carbon-black">
+
+    <!-- Navigation -->
+    <!-- @COMPONENT: Header [sticky navigation with logo and menu items] -->
+    <header class="fixed w-full bg-white/95 backdrop-blur-sm z-50 shadow-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-r from-automotive-blue to-garage-red rounded-lg flex items-center justify-center">
+                        <i class="fas fa-car text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-orbitron font-bold text-xl text-automotive-blue">Heights Auto Clinic</h1>
+                        <p class="text-xs text-metallic-silver">Professional Auto Repair</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-carbon-black hover:text-automotive-blue transition-colors">Home</a>
+                    <a href="#services" class="text-carbon-black hover:text-automotive-blue transition-colors">Services</a>
+                    <a href="#about" class="text-carbon-black hover:text-automotive-blue transition-colors">About</a>
+                    <a href="#gallery" class="text-carbon-black hover:text-automotive-blue transition-colors">Gallery</a>
+                    <a href="#contact" class="text-carbon-black hover:text-automotive-blue transition-colors">Contact</a>
+                    <button class="bg-electric-orange text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors">
+                        <i class="fas fa-phone mr-2"></i>Call Now
+                    </button>
+                </div>
+
+                <div class="md:hidden">
+                    <button class="text-carbon-black">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- Hero Section -->
+    <!-- @COMPONENT: HeroSection [main landing area with 3D car animation] -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden tech-grid">
+        <!-- Professional automotive garage interior with modern equipment and tools -->
+        <div class="absolute inset-0 parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1486754735734-325b5831c3ad?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080'); background-attachment: fixed;"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-automotive-blue/80 to-carbon-black/60"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <div class="animate-slide-up">
+                <h1 class="font-orbitron font-bold text-5xl md:text-7xl mb-6">
+                    Professional <span class="text-electric-orange">Auto Repair</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-gray-200 max-w-3xl mx-auto">
+                    Expert automotive service in Dearborn Heights with 5-star rated quality, same-day service, and affordable pricing for all vehicle types.
+                </p>
+                
+                <!-- 3D Interactive Car Animation -->
+                <div class="car-3d animate-float mb-12">
+                    <div class="relative w-64 h-32 mx-auto">
+                        <div class="absolute inset-0 bg-gradient-to-r from-metallic-silver to-chrome-white rounded-2xl shadow-2xl interactive-shape">
+                            <div class="flex items-center justify-center h-full">
+                                <i class="fas fa-car text-6xl text-automotive-blue"></i>
+                            </div>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-electric-orange rounded-full animate-pulse-glow"></div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-6">
+                    <button class="bg-electric-orange hover:bg-orange-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-calendar-check mr-2"></i>Schedule Service
+                    </button>
+                    <button class="border-2 border-white text-white hover:bg-white hover:text-automotive-blue px-8 py-4 rounded-lg font-semibold text-lg transition-all">
+                        <i class="fas fa-phone mr-2"></i>(313) 333-2029
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating 3D Shapes -->
+        <div class="absolute top-20 left-10 animate-bounce-slow">
+            <div class="w-16 h-16 bg-electric-orange/20 rounded-full interactive-shape"></div>
+        </div>
+        <div class="absolute bottom-32 right-16 animate-bounce-slow" style="animation-delay: 1s;">
+            <div class="w-12 h-12 bg-garage-red/20 rounded-lg interactive-shape"></div>
+        </div>
+        <div class="absolute top-1/2 right-10 animate-bounce-slow" style="animation-delay: 2s;">
+            <div class="w-20 h-8 bg-metallic-silver/20 rounded-full interactive-shape"></div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- Services Section -->
+    <!-- @COMPONENT: ServicesSection [grid of services with 3D card effects] -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-orbitron font-bold text-4xl md:text-5xl text-automotive-blue mb-4">Our Services</h2>
+                <p class="text-xl text-metallic-silver max-w-3xl mx-auto">
+                    Comprehensive automotive repair and maintenance services for all makes and models
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="service-card-3d bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="w-16 h-16 bg-gradient-to-r from-automotive-blue to-garage-red rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-wrench text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-orbitron font-semibold text-2xl text-carbon-black mb-4">General Auto Repair</h3>
+                    <p class="text-metallic-silver mb-6">Complete diagnostic and repair services for engine, transmission, brakes, and electrical systems.</p>
+                    <div class="flex items-center text-electric-orange font-semibold">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="service-card-3d bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="w-16 h-16 bg-gradient-to-r from-garage-red to-electric-orange rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-oil-can text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-orbitron font-semibold text-2xl text-carbon-black mb-4">Maintenance Services</h3>
+                    <p class="text-metallic-silver mb-6">Regular maintenance including oil changes, tune-ups, and preventive care to keep your vehicle running smoothly.</p>
+                    <div class="flex items-center text-electric-orange font-semibold">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="service-card-3d bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="w-16 h-16 bg-gradient-to-r from-electric-orange to-automotive-blue rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-orbitron font-semibold text-2xl text-carbon-black mb-4">Diagnostic Services</h3>
+                    <p class="text-metallic-silver mb-6">Advanced computer diagnostics to quickly identify and resolve complex automotive issues.</p>
+                    <div class="flex items-center text-electric-orange font-semibold">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="service-card-3d bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="w-16 h-16 bg-gradient-to-r from-metallic-silver to-garage-red rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-car-battery text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-orbitron font-semibold text-2xl text-carbon-black mb-4">Electrical Systems</h3>
+                    <p class="text-metallic-silver mb-6">Expert electrical repair including batteries, alternators, starters, and wiring systems.</p>
+                    <div class="flex items-center text-electric-orange font-semibold">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="service-card-3d bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="w-16 h-16 bg-gradient-to-r from-automotive-blue to-electric-orange rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-brake-warning text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-orbitron font-semibold text-2xl text-carbon-black mb-4">Brake Services</h3>
+                    <p class="text-metallic-silver mb-6">Complete brake system inspection, repair, and replacement for optimal safety and performance.</p>
+                    <div class="flex items-center text-electric-orange font-semibold">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="service-card-3d bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="w-16 h-16 bg-gradient-to-r from-garage-red to-metallic-silver rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-clock text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-orbitron font-semibold text-2xl text-carbon-black mb-4">Same Day Service</h3>
+                    <p class="text-metallic-silver mb-6">Quick turnaround on most repairs with walk-ins welcome and same-day service available.</p>
+                    <div class="flex items-center text-electric-orange font-semibold">
+                        <span>Learn More</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ServicesSection -->
+
+    <!-- About Section -->
+    <!-- @COMPONENT: AboutSection [company information with rotating 3D elements] -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="font-orbitron font-bold text-4xl md:text-5xl text-automotive-blue mb-8">About Heights Auto Clinic</h2>
+                    
+                    <div class="space-y-6 text-lg text-metallic-silver">
+                        <p>
+                            Located at <strong>23955 W Warren Street</strong> in Dearborn Heights, Michigan, Heights Auto Clinic has been serving the local community with professional automotive repair and maintenance services.
+                        </p>
+                        
+                        <p>
+                            Our certified technicians provide expert service for all vehicle types with a commitment to quality, honesty, and affordable pricing. We pride ourselves on same-day service and welcoming walk-in customers.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-electric-orange rounded-full flex items-center justify-center">
+                                    <i class="fas fa-star text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-carbon-black">5.0 Star Rating</h3>
+                                    <p class="text-sm">25 Google Reviews</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-automotive-blue rounded-full flex items-center justify-center">
+                                    <i class="fas fa-users text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-carbon-black">Walk-ins Welcome</h3>
+                                    <p class="text-sm">No Appointment Needed</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <!-- Modern auto repair shop interior showing diagnostic equipment and workstations -->
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Modern auto repair facility with professional diagnostic equipment" class="rounded-2xl shadow-2xl w-full h-auto" />
+                        
+                        <!-- 3D Floating Elements -->
+                        <div class="absolute -top-8 -left-8 animate-rotate-slow">
+                            <div class="w-16 h-16 bg-gradient-to-r from-electric-orange to-garage-red rounded-full interactive-shape flex items-center justify-center">
+                                <i class="fas fa-tools text-white"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -bottom-6 -right-6 animate-bounce-slow">
+                            <div class="w-20 h-20 bg-gradient-to-r from-automotive-blue to-metallic-silver rounded-xl interactive-shape flex items-center justify-center">
+                                <i class="fas fa-certificate text-white text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AboutSection -->
+
+    <!-- Gallery Section -->
+    <!-- @COMPONENT: GallerySection [image showcase with hover effects] -->
+    <section id="gallery" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-orbitron font-bold text-4xl md:text-5xl text-automotive-blue mb-4">Our Work</h2>
+                <p class="text-xl text-metallic-silver max-w-3xl mx-auto">
+                    Take a look at our professional facility and quality automotive services
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Experienced mechanic working on a car engine in a modern repair shop -->
+                <div class="relative group overflow-hidden rounded-2xl shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Professional mechanic performing detailed engine diagnostics and repair" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="font-semibold">Engine Diagnostics</h3>
+                            <p class="text-sm">Expert repair services</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced automotive diagnostic equipment and computer systems -->
+                <div class="relative group overflow-hidden rounded-2xl shadow-lg">
+                    <img src="https://pixabay.com/get/ga4804de75bd1d50c65bc346c6222762f2b8506592ab91c46acf64c5e5f4bfa9386cb62ea2473e696dacbe04b8660f6a8dade4c638ad9a266625ff2b3d91165b1_1280.jpg" alt="State-of-the-art computer diagnostic equipment for modern vehicles" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="font-semibold">Advanced Diagnostics</h3>
+                            <p class="text-sm">Modern equipment</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional automotive lift system in clean repair garage -->
+                <div class="relative group overflow-hidden rounded-2xl shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Professional hydraulic car lift system in a clean organized auto repair shop" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="font-semibold">Professional Facility</h3>
+                            <p class="text-sm">Modern equipment</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skilled mechanic working under the hood of a vehicle -->
+                <div class="relative group overflow-hidden rounded-2xl shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" alt="Professional mechanic performing detailed maintenance work on vehicle engine" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-carbon-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="font-semibold">Expert Service</h3>
+                            <p class="text-sm">Quality workmanship</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: GallerySection -->
+
+    <!-- Testimonials Section -->
+    <!-- @COMPONENT: TestimonialsSection [customer reviews with animations] -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-orbitron font-bold text-4xl md:text-5xl text-automotive-blue mb-4">What Our Customers Say</h2>
+                <p class="text-xl text-metallic-silver max-w-3xl mx-auto">
+                    Real reviews from satisfied customers who trust Heights Auto Clinic
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="service-card-3d bg-gray-50 rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-electric-orange to-garage-red rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white font-bold" data-mock="true">JS</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-carbon-black" data-mock="true">John Smith</h3>
+                            <div class="flex text-electric-orange">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-metallic-silver" data-mock="true">
+                        "Same day service and very affordable pricing. The team was friendly and professional. Had my resonator fixed quickly. Will definitely use them again!"
+                    </p>
+                </div>
+
+                <div class="service-card-3d bg-gray-50 rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-automotive-blue to-metallic-silver rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white font-bold" data-mock="true">MJ</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-carbon-black" data-mock="true">Maria Johnson</h3>
+                            <div class="flex text-electric-orange">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-metallic-silver" data-mock="true">
+                        "Excellent service and honest pricing. The diagnostic was thorough and they explained everything clearly. Walk-ins are truly welcome here!"
+                    </p>
+                </div>
+
+                <div class="service-card-3d bg-gray-50 rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-garage-red to-electric-orange rounded-full flex items-center justify-center mr-4">
+                            <span class="text-white font-bold" data-mock="true">DW</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-carbon-black" data-mock="true">David Wilson</h3>
+                            <div class="flex text-electric-orange">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-metallic-silver" data-mock="true">
+                        "Quick, reliable service with great customer care. They fixed my brake issue the same day and the price was very fair. Highly recommended!"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: TestimonialsSection -->
+
+    <!-- Contact Section -->
+    <!-- @COMPONENT: ContactSection [contact information and interactive elements] -->
+    <section id="contact" class="py-20 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 tech-grid opacity-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-orbitron font-bold text-4xl md:text-5xl text-electric-orange mb-4">Get In Touch</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Ready to service your vehicle? Contact us today or visit our location in Dearborn Heights
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="service-card-3d bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-electric-orange rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Location</h3>
+                                <p class="text-gray-300">23955 W Warren St<br>Dearborn Heights, MI 48127</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-card-3d bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-automotive-blue rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Phone</h3>
+                                <p class="text-gray-300">(313) 333-2029</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-card-3d bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-garage-red rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-clock text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Hours</h3>
+                                <p class="text-gray-300">
+                                    Mon-Fri: 8:00 AM - 6:00 PM<br>
+                                    Sat: 9:00 AM - 3:00 PM<br>
+                                    Sun: Closed
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-2">
+                    <form class="service-card-3d bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Name</label>
+                                <input type="text" data-mock="true" placeholder="Your Name" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-electric-orange transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Phone</label>
+                                <input type="tel" data-mock="true" placeholder="Your Phone" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-electric-orange transition-colors">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" data-mock="true" placeholder="Your Email" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-electric-orange transition-colors">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium mb-2">Service Needed</label>
+                            <select class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:border-electric-orange transition-colors">
+                                <option value="" data-mock="true">Select a service</option>
+                                <option value="general-repair" data-mock="true">General Auto Repair</option>
+                                <option value="maintenance" data-mock="true">Maintenance Service</option>
+                                <option value="diagnostics" data-mock="true">Diagnostic Service</option>
+                                <option value="brakes" data-mock="true">Brake Service</option>
+                                <option value="electrical" data-mock="true">Electrical Repair</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea rows="4" data-mock="true" placeholder="Describe your vehicle's issue or service needs" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-electric-orange transition-colors resize-none"></textarea>
+                        </div>
+                        
+                        <button type="submit" data-event="click:handleContactSubmit" data-implementation="Should validate form and send contact request" class="w-full bg-electric-orange hover:bg-orange-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all transform hover:scale-[1.02] shadow-lg">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Interactive 3D Elements -->
+            <div class="absolute top-10 right-10 animate-rotate-slow">
+                <div class="w-24 h-24 bg-gradient-to-r from-electric-orange/30 to-garage-red/30 rounded-full interactive-shape"></div>
+            </div>
+            <div class="absolute bottom-20 left-16 animate-bounce-slow">
+                <div class="w-16 h-16 bg-gradient-to-r from-automotive-blue/30 to-metallic-silver/30 rounded-xl interactive-shape"></div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ContactSection -->
+
+    <!-- Footer -->
+    <!-- @COMPONENT: Footer [site footer with business information] -->
+    <footer class="bg-carbon-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-automotive-blue to-garage-red rounded-lg flex items-center justify-center">
+                            <i class="fas fa-car text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-orbitron font-bold text-xl text-electric-orange">Heights Auto Clinic</h3>
+                            <p class="text-sm text-gray-400">Professional Auto Repair</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        Your trusted automotive service center in Dearborn Heights. Professional, affordable, and reliable auto repair for all makes and models.
+                    </p>
+                    <div class="flex space-x-4">
+                        <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center interactive-shape">
+                            <i class="fab fa-facebook text-white"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center interactive-shape">
+                            <i class="fab fa-google text-white"></i>
+                        </div>
+                        <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center interactive-shape">
+                            <i class="fab fa-yelp text-white"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-6 text-electric-orange">Services</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">General Auto Repair</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Maintenance Services</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Diagnostic Services</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Brake Services</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Electrical Systems</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-6 text-electric-orange">Contact Info</h4>
+                    <div class="space-y-4 text-gray-400">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-electric-orange w-5"></i>
+                            <span class="ml-3">23955 W Warren St<br>Dearborn Heights, MI 48127</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-electric-orange w-5"></i>
+                            <span class="ml-3">(313) 333-2029</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-electric-orange w-5"></i>
+                            <span class="ml-3">5.0 Stars • 25 Reviews</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Heights Auto Clinic. All rights reserved. | Professional Auto Repair in Dearborn Heights, MI</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement business logic, API calls, or state management
+        (function() {
+            // Interactive 3D shape hover effects
+            const interactiveShapes = document.querySelectorAll('.interactive-shape');
+            interactiveShapes.forEach(shape => {
+                shape.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1) rotate(5deg)';
+                });
+                
+                shape.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1) rotate(0deg)';
+                });
+            });
+
+            // Service card 3D effects
+            const serviceCards = document.querySelectorAll('.service-card-3d');
+            serviceCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) rotateX(5deg)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) rotateX(0)';
+                });
+            });
+
+            // Smooth scrolling for navigation links
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // 3D car interaction
+            const car3d = document.querySelector('.car-3d');
+            if (car3d) {
+                car3d.addEventListener('click', function() {
+                    this.style.animation = 'float 1s ease-in-out';
+                    setTimeout(() => {
+                        this.style.animation = 'float 6s ease-in-out infinite';
+                    }, 1000);
+                });
+            }
+
+            // Form validation placeholder
+            const contactForm = document.querySelector('form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // TODO: Implement form validation and submission
+                    console.log('Contact form submitted - implement actual form handling');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
